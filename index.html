@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ثبت صدای هزارگی</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;800&display=swap">
+<style>
+:root{--bg:#fff;--ink:#21110f;--soft:#6d5552;--red:#a3152b;--gold:#e9a11b;--panel:#fbeee6;--line:#dcc3b8}
+@media(prefers-color-scheme:dark){:root{--bg:#1b0c0e;--ink:#fdeee6;--soft:#cdaea6;--red:#e0485c;--panel:#2d1619;--line:#58333a}}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.7 Vazirmatn,Tahoma,"Noto Naskh Arabic",sans-serif}
+body::before{content:"";display:block;height:22px;background:conic-gradient(from 45deg,var(--gold) 25%,#a3152b 0 50%,#0f6d6a 0 75%,#a3152b 0) 0 0/22px 22px}
+main{max-width:620px;margin:auto;padding:18px 18px 40px}
+h1{font-size:30px;line-height:1.3;margin:6px 0}small,.en{color:var(--soft);font-size:14px}.en{direction:ltr;display:block;text-align:left}
+label{display:block;margin:14px 0 4px;font-weight:600}
+input,select,textarea{width:100%;font:inherit;padding:10px 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+.ok{display:flex;gap:12px;align-items:flex-start;background:var(--panel);padding:14px;border-radius:12px;font-weight:400}.ok input{width:24px;height:24px;flex:none;margin-top:3px}
+button{font:inherit;font-weight:600;min-height:48px;padding:8px 16px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+button:disabled{opacity:.4;cursor:default}.main{background:#a3152b;border-color:#a3152b;color:#fff;width:100%;margin-top:16px}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.bar{height:10px;background:var(--panel);border-radius:5px;overflow:hidden}.bar i{display:block;height:100%;background:#a3152b;width:0}
+.top{display:flex;justify-content:space-between;gap:10px;margin:4px 0 6px}
+#text{font-size:clamp(25px,7vw,34px);font-weight:600;line-height:1.75;background:var(--panel);border-radius:16px;padding:22px 18px;margin:16px 0;min-height:170px;display:grid;place-items:center;text-align:center}
+#rec{display:block;width:118px;height:118px;border-radius:50%;margin:10px auto;background:#a3152b;border:7px solid var(--gold);color:#fff;font-size:18px}
+#rec.on{background:#21110f;border-color:#a3152b}
+.meter{height:8px;border-radius:4px;background:var(--panel);overflow:hidden;max-width:260px;margin:8px auto;direction:ltr}.meter i{display:block;height:100%;width:0;background:#0f6d6a}
+#msg{min-height:30px;text-align:center;font-weight:600}.row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:12px 0}
+audio{width:100%;margin-top:8px}details{margin-top:16px;border-top:1.5px solid var(--line);padding-top:12px}summary{cursor:pointer;font-weight:600;min-height:44px}
+</style></head><body><main>
+<section id="setup">
+<h1>صدای خو ره ثبت کنید</h1>
+<p>جمله‌ها ره قد لهجه خودون بخوانید تا کمپیوتر گپ هزارگی ره یاد بگیره.</p>
+<span class="en">Read the sentences in your own natural way, to help computers learn Hazaragi.</span>
+<label for="spk">کد گوینده <small>(نام خو ره ننویسید)</small></label><input id="spk" maxlength="12" dir="ltr" autocomplete="off" placeholder="A01">
+<label for="reg">منطقه <small>Region</small></label><select id="reg"><option value="">انتخاب کنید</option><option value="Jaghori">جاغوری</option><option value="Malistan">مالستان</option><option value="Nawur">ناهور</option><option value="Qarabagh">قره‌باغ</option><option value="Bamyan">بامیان</option><option value="Yakawlang">یکاولنگ</option><option value="Panjab-Waras">پنجاب / ورس</option><option value="Daikundi">دایکندی</option><option value="Behsud">بهسود</option><option value="Uruzgan">ارزگان</option><option value="Kabul">کابل</option><option value="Other">دیگر</option></select>
+<label for="age">سن <small>Age</small></label><select id="age"><option value="">انتخاب کنید</option><option>18-29</option><option>30-44</option><option>45-59</option><option>60+</option></select>
+<label for="gen">جنسیت <small>Gender</small></label><select id="gen"><option value="">انتخاب کنید</option><option value="female">زن</option><option value="male">مرد</option><option value="not_said">نمی‌گویم</option></select>
+<label class="ok" for="yes"><input type="checkbox" id="yes"><span>من ۱۸ سال یا بیشتر دارم و اجازه می‌دهم که صدای من برای ساختن برنامه‌های تبدیل گفتار هزارگی به نوشته استفاده شود. صدای من برای تقلید آواز من استفاده نمی‌شود، و می‌توانم بعداً بخواهم که پاک شود.
+<span class="en">I am 18 or older and allow my recordings to be used to build Hazaragi speech-to-text. They will not be used to imitate my voice, and I can ask for them to be deleted later.</span></span></label>
+<button class="main" id="go">شروع</button><p id="err" role="alert"></p>
+</section>
+<section id="work" hidden>
+<div class="top"><b id="count"></b><small id="who" dir="ltr"></small></div><div class="bar"><i id="prog"></i></div>
+<div id="text"></div>
+<button id="rec">ثبت</button><div class="meter"><i id="lev"></i></div><div id="msg" role="status"></div>
+<audio id="play" controls hidden></audio>
+<div class="row"><button id="prev">قبلی</button><button id="skip">تیر شو</button><button id="next">بعدی</button></div>
+<details id="diff"><summary>دیگه رقم گفتم</summary><small>اگر کلمه‌ای را تغییر دادید، دقیقاً همان چیزی را که گفتید بنویسید.</small><textarea id="said" rows="3"></textarea></details>
+<button class="main" id="zip">فایل ره بگیر (ZIP)</button>
+<p><small>هر وقت خواستید می‌توانید بس کنید؛ ثبت‌ها در همین تلفن می‌ماند. در پایان فایل ZIP را بگیرید و از راه واتساپ یا تلگرام روان کنید.</small><span class="en">Recordings stay on this phone until you download the ZIP and send it yourself.</span></p>
+<details><summary>گوینده دیگر / پاک کردن</summary><div class="row" style="grid-template-columns:1fr 1fr"><button id="other">گوینده دیگر</button><button id="wipe">ثبت‌های مره پاک کو</button></div></details>
+</section></main>
+<script>
+{
+const S=[["H0001", "پیش خانه برار ریزه مه معلوم موشه ای رقم اگه مونه بنگره خوب نییه"], ["H0002", "نه ما یگ کار دیگه کدیم و بلده ازو باید کم وری زحمت بکشم"], ["H0003", "نبود بلکه سر شوق درس میخاند تا مکتب ره خلاص کده دانشگاه بوره"], ["H0004", "سه دانه خر پیدا کو که پس گندم بای جل اسپ بوری"], ["H0005", "بعد از چند دقه نقل کدو قچاقبر د علی حسین گفت"], ["H0006", "چوپون مال نبودم پگ مره داکتر صاحب گفته کوی موکد"], ["H0007", "اوخته قرار امی شد که قلبه بر شده شیرینی خوری شوه"], ["H0008", "او مردک ساده تو بچکیچای مردمه زدی"], ["H0009", "یگو وخت بیکار شدم رفته میرم"], ["H0010", "پاتون امزو باچه یکه ولنگی د جای شی منده"], ["H0011", "دم آفتو پراپر صمد ام قد خرو خانه رسید"], ["H0012", "تعبیر خاو پادشاه کلو آسو استه"], ["H0013", "هر شاو چیز خبره که شیربرنج پخته کنی"], ["H0014", "غیتیکه اونا احوال پرسی مو کد زبیده گفت"], ["H0015", "گشنه استم ولی پیسه ندرم"], ["H0016", "ما گفتم برو بورو هنوز هیچ خیل نشده ای رواج"], ["H0017", "خوبه کاکا جو امو گندم از خیر شمو سوزکی نبشه"], ["H0018", "نشنه مره بزنه یا زیاد قار شنه"], ["H0019", "مردم د توی کومک موکنه تبریک موگیه"], ["H0020", "امیالی شاید غیت چاشت بزغله شده بشه"], ["H0021", "ندیده بودم حیرو چار طرف خو ره توخ موکدم و قد خود خو موگفتم"], ["H0022", "خیره خوار نوبت ازتو ام بخیر اکو نزدیک کده"], ["H0023", "او مردگ پیر بچی ایقس نومید و غمگی استی"], ["H0024", "از دیزنگی دختر امزو مردیکه که نرگاو موره گر دنی بردد"], ["H0025", "سنگ د روز جنگ بدرد موخوره"], ["H0026", "اری هر کس که خوبی کنه بدی مینگره"], ["H0027", "هله تیار شنید و پیش بیری و داماد بازی کنید"], ["H0028", "بعد ازو تیرمای سال پیشنه قریب سه ماه چوپونی کدم"], ["H0029", "محمد علی ما دز تو پند ده نمیتنم چون تو ده برابر ازمه موفامی"], ["H0030", "خم و چم ارباب جمعه و خوش خویی بابه مه مره د چرت اندخت"], ["H0031", "امو صباح که تویچینو رخصت موشد نثار احمد د مرادبای یگ اشاره رسنده گفت"], ["H0032", "یخگ ره سودا کده سون کورس انگلیسی مورفتم و ازونجی د کورس کمپیوتر"], ["H0033", "چطور بود گاو جفتی ازمو و یار شی خوب قلبه تنست"], ["H0034", "منه بازار استه یگ رون آو بیر"], ["H0035", "مره از جایزه شی تیر کشکه ناکام نمنده بشم"], ["H0036", "ما قصد های کٹه تر د دل خو درم"], ["H0037", "سید حبیب بهزاد گرد آورنده"], ["H0038", "خیلی دیر شدد که ای آواز نوربند د گوش مه نمدد"], ["H0039", "جل نو اسپه کجا کدی"], ["H0040", "تو ایم بیگاه امونجی بیه بنگری که چی موشه"], ["H0041", "تنها اموقس مندد که بگه"], ["H0042", "امسال شکر خدا بارش کلو کد غله بد نبود"], ["H0043", "اونا پی افتدد که دزی راه دور و دراز آدم گشنه موشه"], ["H0044", "مرد پیر که از شرم گپ زده نمیتنست نرمک گفت"], ["H0045", "امزو خاطر قریب دو ساعت دیگه د لب جوی ششت"], ["H0046", "لیکن بعضی کسا هنوز ام توره ها ره"], ["H0047", "ایمدفعه خاو دیدیم که از آسمو گوسپو موباره"], ["H0048", "گل اندام قبول نکد و گفت"], ["H0049", "باچی مو تازه از کراچی امدی"], ["H0050", "وختی د بیخ ازوا رسیدم آیه مه مره شنخت و بلند کوی کد"], ["H0051", "دشته ولی مجبور بوده که باچه هشت ساله خو ره چوپو بشن دنه"], ["H0052", "اگه لازم استه ما میتنم قد شمو یگجای حوال گیر بورم"], ["H0053", "او باچه مردکه ره اوقس گرم نگیر و کلو روی ندی"], ["H0054", "مزه امزو نان د عمر از یاد مه نموره"], ["H0055", "دخترون ازی قوله که زیادیای شی ره مینخشم چندو درد بخور خانه شمو نموشه"], ["H0056", "آودیده از شوق و خوشی پیش چیمای مره گرفته و از دیگا تاشه نمیتنستم"], ["H0057", "خالی زندگی بلندی و پخچی کلو دره"], ["H0058", "اشتر پیر آه سرد کشید و گفت"], ["H0059", "راستی حمام د کوچه پالوی چاه او طرف سرک استه"], ["H0060", "ای مار چرا خود ره د گردون مه پیچ ددی"], ["H0061", "مقصد کاکای مه خبر نشنه"], ["H0062", "غیتیکه اونا دانای جوالها ره بسته میکد دوبند یکی امزو جوالها منٹی شد"], ["H0063", "دوتا کدو از خانه قصه کوتاه ما از خانه رفتو دست باله کدم"], ["H0064", "بی درگ داکتر قابل استه"], ["H0065", "آته صمد تعجب کده پرسید"], ["H0066", "مردم جنازه ره که دید موگه خدا بیامورزه"], ["H0067", "بیید که خانه بوری امبیگاه مهمون ازمه استید"], ["H0068", "اوخته هردوی مو ششته مارکه ره شروع کدی"], ["H0069", "اوخته بییم و سرشته ای نقلا ره بگیری"], ["H0070", "امروز بشی صباح که هوا صاف کد بورو"], ["H0071", "الحاج سید اصغر عادلی مشخصات کتاب نام کتاب"], ["H0072", "آلی تو بگی که تو کی ره میخایی"], ["H0073", "ما شنیدیم که د امزی نزدیکای مو زبون انگلیسی درس میدیه"], ["H0074", "چیز بگم هرچیز که شمو مهربانی کنید صحیح یه"], ["H0075", "چطوری بچه محمد علی تو زوری یا کارای هوتل"], ["H0076", "ما قد هوتلچی گب میزنم و موگم که تو ره شاگرد بگیره"], ["H0077", "ما خیله ترس ام خوردم که"], ["H0078", "زبیده د دی وال ششتنی پیش آیه خو رفت و دزو گفت"], ["H0079", "دعا مونم که بخیر آهسته آهسته بیخی خوب شوه"], ["H0080", "دختره صد کس طلب موکنه و یگ کس موبره"], ["H0081", "خیلی مردما پیش ازمه میمد و پرسان کده موگفت"], ["H0082", "خدا از بدتر شی نجات بدیه"], ["H0083", "بسم پادشاه یگ خاو عجیب دیده"], ["H0084", "ای باچه بچی ازو ملکای نابلد و کوتل گذر شوق خاتو کده"], ["H0085", "آیا امی مثل راست استه که"], ["H0086", "ولی اگه کلو سخت بود و نتنستم که خنده خو شنم پس مییم"], ["H0087", "از وختیکه دوای داکتر کراچی ره خورده شکر خدا حال شی خوبتر شده"], ["H0088", "دیگ کدو تی خانه جارو کدو و آو اوردو میرسیدم"], ["H0089", "امیکه چیم مار د مرد پیر افتد مار خندیده گفت"], ["H0090", "نامزاد تو کلو دولی و هوشیار استه"], ["H0091", "مندم که بلده شی چی جواب بدم"], ["H0092", "او مردک بیعقل از خاتون خو امره"], ["H0093", "اوخته دیگه ام د بله خو فشار میوردم و تا ناوخت شاو درس میخاندم"], ["H0094", "او قد خود خو نرمک نرمک د سبک صفدر توکلی اینی رقم زمزمه میکد"], ["H0095", "آیی فکر تو بشه که یگو روز او مردکه بیبلغه خانه سیل کدو مییه"], ["H0096", "کسای که د اونجی بود چکچک کده مره کلو تشویق کد"], ["H0097", "ما داکتر نباتات نیستم که بتنم ای آفت ره دور کنم"], ["H0098", "دفعه دوم تو رقم گرگ وحشی شدی و مره زخمی کدی"], ["H0099", "اوخته ما ناچار از اینجی دوتا کده رفتم که درس بخانم"], ["H0100", "مو چی نقشه کشیده بودی و چی شد"], ["H0101", "ای آدم باوجود که مال و دولت پریمو"], ["H0102", "اگه خاست خدا بود غم شی ره بخوری"], ["H0103", "و د امزو آدمای که اولادای خو ره مکتب ریی نموکد موگفتم"], ["H0104", "خو آلی که تو ایقس شله یی هرخیل که پخته مونی کنو"], ["H0105", "بچه محمد علی تو ره امسال چوپون مالای آغیل خودون مو شنده"], ["H0106", "اونا که د اونجه رسید داکترا تازه از دیدون مریض خلاص شدد"], ["H0107", "او درو جان خو ره موششت که کالای شی ره دوز برد"], ["H0108", "گوشه دستمال یگ گل کاکه"], ["H0109", "گردنی ازی نرگاو ره بگوی"], ["H0110", "پوره کدون پیسه قچاقبر راه قچاقی زندگی اوسون مرز و صدها چرت دیگه"], ["H0111", "نه شیر و نه روباه"], ["H0112", "نه سن و سال مه د عاشق شدو موخوره"], ["H0113", "قچاقبر تو روی تنک نمونم"], ["H0114", "فقط قسط آخر شی منده که هر وخت او بییه دز شی میدم"], ["H0115", "علی حسین بلده مه یگ اتاق ستره قد فرش و ظرف تیار کدد"], ["H0116", "عقل پند دده تامو موشه نقل آزارگی شماره ٨١"], ["H0117", "سخ سیر نشد دز بای"], ["H0118", "دل تو بود که گندم تخمی پاک کده میدد"], ["H0119", "باز نشنه که یکه ولنگیا یگ وخت تخمره کنه"], ["H0120", "اونا دویده دویده امد گفت"], ["H0121", "اوخته اسپ گله ایرغه ره اشاره رکاب زد و از خرو دور شد"], ["H0122", "و ما از دیگرو کده ککشه تر د منه بازار شیوه و سربله میگشتم"], ["H0123", "مریضا از بس که کلو بود د ماینه خانه مه جای پای ایشتو نبود"], ["H0124", "محمد علی تمام درسای خو ره بیپیسه میخانه و کس از شی پیسه نمیگیره"], ["H0125", "او کالج داکتری عمومی درس می د و درس شی بلده پنج سال بود"], ["H0126", "پگ سر شی چور مومند و گبای مره تصدیق موکد"], ["H0127", "من دگیا پرمشت شد و دل مه بیخی رست شد"], ["H0128", "مرادبای که ای گپه از خدای خو طلب دشت گفت"], ["H0129", "ما بعد از سلام دو دستی امزو مامه نان طلپیستم"], ["H0130", "بچی دفعههای پیشنه نیم جایزه ره از مه طلب موکدی"], ["H0131", "و هر دوی مو بلند خندیدی"], ["H0132", "نییه بلکه یگ آجه مهربان استه"], ["H0133", "مو بخیر د منزل خو رسیدی"], ["H0134", "خلاصه ای باچه مره چرتی کد"], ["H0135", "تنخای تو پیسه قچاقبری تو ره"], ["H0136", "بال شو بیه که خانه بوری"], ["H0137", "آیه و بابه دری یا ندری"], ["H0138", "خوار دز تو یگ آینه دولی دخترانه میخرم ای دزمه بشه"], ["H0139", "پیدا میتنه و ام درس خانده میتنه"], ["H0140", "پروا ندره کمپیوتر که ندشته بشی ام میتنی درس کمپیوتر ره بخانی"], ["H0141", "ما تازه فامیدم که خوش خویی صباحگاه"], ["H0142", "عجب غیت بیدار شدون مردم مو استه"], ["H0143", "روزا د خوشی بیگا مو شد و شاوها د دل جمی صباح"], ["H0144", "دوباره پشت کده قد خود خو گفت"], ["H0145", "بچی تو د ای باره چیز موگی"], ["H0146", "بنگرم که تا صبح یا روزای دیگه بلده تو چیز کار میتنم"], ["H0147", "بعد ازو مدیر کورس پیش امده گفت"], ["H0148", "اگه آدم از قولای دور یگو کسه بگه شمو نخاد قبول کنید"], ["H0149", "اوخته اسپ خو ره دوبایه سوار شده رفت تاکه د خانه رسید"], ["H0150", "از مو بابه های پیر و کور پند نگیر که پشیمو موشی"], ["H0151", "یگ لحظه پاستر بود که گل اندام صمد ره قد خو خانه اورد"], ["H0152", "ما د حق تو ظلم کدیم و از کاری که کدیم پیشیمو استم"], ["H0153", "دیدم که گب هوتلچی از مه کده د سر ازو کلوتر تاثیر کده"], ["H0154", "او بچه موفامم که تو د غیرت گیر مندی و پس خانه نموری"], ["H0155", "امو باچه مردک که خاهش کده یگ چند دقیقه بشینی گناه کو نموشه"], ["H0156", "از رنگ و بار و نقشا و برش امزی جل خوش مه آمده"], ["H0157", "آدم غریب که درستکار بشه از آدم پولدار که بیراه بشه بهتر استه"], ["H0158", "کوه د کوه نمیرسه آدم د آدم میرسه"], ["H0159", "موری بورو امو پاتو لالوانی تو ره میارزه"], ["H0160", "منه شی در مییه اونا ره سیوا موکنه"], ["H0161", "مرده ره ناگور کده کفن شی ره موبره"], ["H0162", "محمد علی اول نمره شده تو مبارک بشه"], ["H0163", "ما قد ازی آر دو باچه کومک موکنم"], ["H0164", "ما تنها مریضی انسان ها ره میدنم و"], ["H0165", "د اونجی لب لب جوجو تا شام مند"], ["H0166", "بچه صمد امی جول سرکش ره سودا نمونی"], ["H0167", "بزرگی د بخشش استه نه د انتقام گرفتو"], ["H0168", "اینه ایمدفعه پگ جایزه ره بلده ازتو اوردیم"], ["H0169", "تا پاس شاو چرت زدم و د دل خو یگ راه جور کده گفتم"], ["H0170", "اونا امچنان بوت چرمی آهو ره که ساخت وطن بود د پای شی د"], ["H0171", "آیه تو راس موگه اکو بخیر خانه تو ره آباد کنی امو دختر چطوره"], ["H0172", "مقصد هوش کو که مره پیش قچاقبر شرم نکنی"], ["H0173", "قد ازو کارای بیفایده وخت خو ره ضایع نکو"], ["H0174", "د یگ قغاز پیغام نوشته کده ریی موکدم که"], ["H0175", "ازی نقلا کلو منه خو رد و بدل کد"], ["H0176", "پگ مردم ره سرگردو موکد چون گشنگی د راه بود"], ["H0177", "نه برار شمو پیده تا او طرف کوتل منده موشید"], ["H0178", "معطل نکدم و رخصت شی ره گرفته او ره بردم"], ["H0179", "ما قد خود خو قسم کدیم که دیگه چوپنی نمونم"], ["H0180", "صمد اموطور که میمد پیش درگه آیه زبیده ره دید"], ["H0181", "شده هر وخت که از خاطر کوتا پاتیا میید بیید"], ["H0182", "راستی خاتو امو گپی که د صمد اکو یگونه پیدا"], ["H0183", "دو نفر که منه خو جنگ کد مردم مینگچی موشنه"], ["H0184", "اگه قصد محکم دشته بشی هر کار ره انجام ده"], ["H0185", "اونه بابه خود مه مره نه ایشت که مکتب بورم"], ["H0186", "امید د خاک برابر موشه اوخته قد خود خو گفتم"], ["H0187", "امیالی اگه گوش نکنه دیگه د عمر ام گوش نمونه"], ["H0188", "آودیده مه بیاختیار مورفت و د دست خود مه نبود"], ["H0189", "پشته غرغری استم و یگ دانه نرگاو بلده گردنی کار درم"], ["H0190", "پس او پیشین روز خیلی گاه د نزدیک امزو آغیل رسید"], ["H0191", "مضمون های ساینسی ام که میمد سر مه کلو سخت نموخورد"], ["H0192", "ما طلا و جواهرات ره کار ندرم پگ شی ازتو بشه"], ["H0193", "ما دزی گپای تو بازی نموخورم و تو ره زنده نمیلم"], ["H0194", "ما د زندگی خو او ره اوطور خوش خوی ندیده بودم"], ["H0195", "صمد باچه مه از شمو و ملک شمو کلو تعریف کد"], ["H0196", "صمد از پیش آمد قدرتوی خانه خسر خو خیلی خوش شد"], ["H0197", "صباحی امزو روز صمد قصد دشت که سون یکه ولنگ بوره"], ["H0198", "بچی د شان مه که مسافر استی و جای ام ندری"], ["H0199", "بود که امشاو دزی هوتل بشی و صباح قد اوغانستان بوری"], ["H0200", "ای نقلای صمد دل آته شی ره نرم کد و گفت"], ["H0201", "ای دیوانه مره د پیش شی گرفتار و دیوانه معرفی کدی"], ["H0202", "اگه اجازه تو بشه از گوسپو و بز ام پرسان کنی"], ["H0203", "او مردک خود خو ره لقنده لقنده د خانه خو رسند"], ["H0204", "ازو گاوای شدیار تخته که د پنجاه سیر بگیری چیز فایده"], ["H0205", "از بیه سیه شی فامیده موشد که یگو چارده ساله استه"], ["H0206", "ما که آیه و بابه خو ره وعده کددم دیگه باید مورفتم"], ["H0207", "د یگ دفعه کی فا میده موشه که امیا چی رقم مردمه"], ["H0208", "تو نپرسیدی که او قاب آینه و دستماله کی بلده شی ده"], ["H0209", "ای باچه ساده ازمو ام بسه امی رقم گندم ره گرفته اورده"], ["H0210", "اوخته پیسه یگ نان خشک ره از جیب خو بر کده گفت"], ["H0211", "اوخته ما د دل خو خیال پلو زده قد خود خو گفتم"], ["H0212", "اوخته از طالع شی برف و بارش شروع شد و پگ گفت"], ["H0213", "امی که آته و باچه کوتل شاتو ره تاه شد صمد گفت"], ["H0214", "از خودخو از بابه خو از ارباب جمعه و از تمام آغیلگی"], ["H0215", "گل اندام از اوسو گفت"], ["H0216", "که بچی ای رقم شدیم"], ["H0217", "پس او هیچ خیل نگفت"], ["H0218", "هوتلچی ام که ونگه مره"], ["H0219", "مه یگو راه نشو بدی"], ["H0220", "محمد علی یگ بخش ره"], ["H0221", "ما روز سه دفعه آو میوردم و دیگه وختا خدمت مهمونا ره موکدم"], ["H0222", "صمد که از شرم روی شی ام نموشد د صد گیره شیره گفت"], ["H0223", "د عوض خوبی خوبی استه"], ["H0224", "خوبه کوشش خو ره مونم"], ["H0225", "خدا بلده شمو صبر بدیه"], ["H0226", "حیرو مندیم که چیز کار"], ["H0227", "ترس امزو ناجوری د منه مردم تیت شدد و پگ دست پیچه بود"], ["H0228", "ای محمد علی گفتو چیقس خوش مه امد و بلده مه مزهتو بود"], ["H0229", "ای آدم جنازه کش استه"], ["H0230", "اوخته بیگاه د وخت نان خوردو گل اندام د مزاق د صمد گفت"], ["H0231", "اوخته از پس امزو نفرا"], ["H0232", "او ره که بیری یگ چار روز قد خلق سیال برابر گذرو موشه"], ["H0233", "امو سال کلو اعذاب شدم"], ["H0234", "آیه تو قبول ندره که ما و ازتو یگدیگه خو ره تاشکی بنگری"], ["H0235", "گشنه مندو بیخاو شدو افتدو از بله موتر و صد رقم درد سر دیگه"], ["H0236", "ما ای کامیابی ره د پگ شمو و خاص د محمد علی تبریک موگم"], ["H0237", "د حالیکه آودیده خوشی از چیمای مه شیو مو شد ما د هوتلچی گفتم"], ["H0238", "د امزی وخت مافتوه و تی دستی امد و دسترخو اوار شده نان امد"], ["H0239", "حسین رفته بلده مه یگ اتاق گرفت و اتاق تا دم بیگاه آماده شد"], ["H0240", "تازه پخته شدد خورد و اسپ خو ره زین کد که اکو ریی شنه"], ["H0241", "باید گفته شنه که صمد امدفعه غدر مهربانی کده قد صاحب خانه توره موگفت"], ["H0242", "امی فکرای خوب د دل مه چرخ موخورد و ما قد خود خو موگفتم"], ["H0243", "یقینا خود تو چرت خو ره"], ["H0244", "کده خاستگاری کنی چی رقم شد"], ["H0245", "نظر ازو شرطه او چیز موگه"], ["H0246", "ما گفتیم که توره ام ببره"], ["H0247", "صمد برار دختره دیدی یا نه"], ["H0248", "شمو بورید ما ام بخیر مییم"], ["H0249", "شد دید که کالای شی نیسته"], ["H0250", "د راه قچاقی کلو اعذابی استه"], ["H0251", "جم کدون موزیا و خوردن غازیا"], ["H0252", "اگه نروم دل خودمه آرام نموشه"], ["H0253", "آیه مه امی گب ره گفتد"], ["H0254", "آلی باید تو ره نیش بزنم"], ["H0255", "یکی از آغیلگیا گفت که شمو درید"], ["H0256", "پادشاه ام شاید دیگه ازی خاوها ننگره"], ["H0257", "هیچ راحتی د آسانی نصیب کس نموشه"], ["H0258", "مردم بی ازو ام تو ره میزد"], ["H0259", "محمد علی باچه حیدر پیش لین بیه"], ["H0260", "ما یگ رفیق درم که قچاقبر استه"], ["H0261", "ما ام کلو شیدای امزی ششتو بودم"], ["H0262", "علی حسین دز مه خوب نیکی کد"], ["H0263", "صمد که شرمیده شی ام امدد گفت"], ["H0264", "شده خا مخا اکو ازی شوقا مونه"], ["H0265", "شاگردای هوتل نام مره نمیگرفت بلکه مره"], ["H0266", "شادی مو نه د غم تبدیل مونه"], ["H0267", "ره ام بلده تو پوره شمار مونم"], ["H0268", "جل اسپ ازمو کم وری کهنه شده"], ["H0269", "ای باچه ره ام قد خو ببر"], ["H0270", "اونا خیلی راه رفتد که صمد یگ"], ["H0271", "آلی چیز خبره که ایقس ابلکی مونید"], ["H0272", "کس بگه که تو مره تاویذ کده بشی"], ["H0273", "چرخک زده پیشپو کنید دمبگ زده جلو کنید"], ["H0274", "ولی او مردک آشپز ره کوی کده گفت"], ["H0275", "هر دوره قد رسم و رواج خو مییه"], ["H0276", "قچاقبر بعد از چند لحظه چرت زدو گفت"], ["H0277", "صمد د بهانه پاتون خو بخیر بسم مییه"], ["H0278", "د ای بی آدمی مو اینجی کجا شنی"], ["H0279", "د اونجی د بیخ یگ قاده دراز کشیدم"], ["H0280", "خیر بنگری که چیمای مو ره واز کدی"], ["H0281", "خود شی خوش کده بگه که چیزخیل میخانه"], ["H0282", "خرچ شی هر چقس که شنه ما میدم"], ["H0283", "خاتون شی فامید که د اونجی توی بوده"], ["H0284", "ایمدفعه پگ جایزه پادشاه ره دز تو میدیم"], ["H0285", "ای کار مردم مره کلو رنج می د"], ["H0286", "اوخته او قد خود خو مسخند کده گفت"], ["H0287", "امزو خاطر عمه مه آمیالی قد ازمو قاره"], ["H0288", "امبیگاه چیز رقم ای گپ ره پیش بیرم"], ["H0289", "چیز گپ شده که بسم پریشان و غمگی استی"], ["H0290", "پس صمد د جای خو ششت و حرکت نکد"], ["H0291", "پاتون خو ره پرمشت کدی یا خود تو ایشتی"], ["H0292", "نام شی ره ام بلد نبودم که پرسان کنم"], ["H0293", "مو اگه اوقس موفامیدی یالی راه خودنخو بر موکدی"], ["H0294", "ما پارسال تیرما د اینجی آمدیم و تو آلی"], ["H0295", "ما دست هوتلچی ره گرفتم و دز شی گفتم"], ["H0296", "صمد بچی ای مردیکه مو ره خاد دختر دد"], ["H0297", "دفعه خود خو ره ابلک سر ده کوی کد"], ["H0298", "خوشنه کده گپ گپ دل رفتگی د اونجه بوده"], ["H0299", "اگه بتنی ام کس تو ره د کار نمیگیره"], ["H0300", "اوخته آیه صمد د برگیرچیله صمد بله شده گفت"]];
+const $=i=>document.getElementById(i), fa=n=>Number(n).toLocaleString('fa-AF',{useGrouping:false});
+let db,me,order=[],at=0,done=new Map(),media,ctx,stream,busy=false,url,raf,cap;
+const say=t=>$('msg').textContent=t;
+const keep={get(){try{return JSON.parse(localStorage.haz_me||'null')}catch{return null}},set(v){try{localStorage.haz_me=JSON.stringify(v)}catch{}}};
+const open=()=>new Promise((ok,no)=>{const r=indexedDB.open('hazaragi-rec',1);r.onupgradeneeded=()=>r.result.createObjectStore('clips',{keyPath:'key'});r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)});
+const tx=(mode,f)=>new Promise((ok,no)=>{const t=db.transaction('clips',mode),q=f(t.objectStore('clips'));t.oncomplete=()=>ok(q&&q.result);t.onerror=t.onabort=()=>no(t.error)});
+const mine=()=>tx('readonly',s=>s.getAll(IDBKeyRange.bound(me.speaker+'_',me.speaker+'_\uffff')));
+const cur=()=>S[order[at]], key=()=>me.speaker+'_'+cur()[0];
+
+async function begin(){
+  db=db||await open(); navigator.storage?.persist?.().catch(()=>{});
+  // Each speaker starts at a different place, so short sessions still cover different sentences.
+  let h=0; for(const c of me.speaker) h=(h*31+c.charCodeAt(0))>>>0;
+  const from=(h*97)%S.length; order=S.map((_,i)=>(i+from)%S.length);
+  done=new Map((await mine()).map(r=>[r.id,r]));
+  at=Math.max(0,order.findIndex(i=>!done.has(S[i][0])));
+  $('setup').hidden=true; $('work').hidden=false; $('who').textContent=me.speaker+' · '+me.region; show();
+}
+function show(){
+  const r=done.get(cur()[0]);
+  $('text').textContent=cur()[1]; $('said').value=r?r.said:cur()[1]; $('diff').open=!!r&&r.said!==cur()[1];
+  $('count').textContent=fa(done.size)+' از '+fa(S.length)+' ثبت شد'; $('prog').style.width=100*done.size/S.length+'%';
+  if(url)URL.revokeObjectURL(url); url=null; $('play').hidden=!r;
+  if(r){url=URL.createObjectURL(r.wav);$('play').src=url}
+  $('rec').textContent=r?'دوباره':'ثبت'; $('prev').disabled=at===0; $('next').disabled=!r; $('zip').disabled=!done.size; say('');
+}
+const move=d=>{if(busy)return;at=Math.min(S.length-1,Math.max(0,at+d));show()};
+function wav(f,rate){
+  const b=new DataView(new ArrayBuffer(44+f.length*2)),w=(o,s)=>[...s].forEach((c,i)=>b.setUint8(o+i,c.charCodeAt(0)));
+  w(0,'RIFF');b.setUint32(4,36+f.length*2,true);w(8,'WAVEfmt ');b.setUint32(16,16,true);b.setUint16(20,1,true);b.setUint16(22,1,true);
+  b.setUint32(24,rate,true);b.setUint32(28,rate*2,true);b.setUint16(32,2,true);b.setUint16(34,16,true);w(36,'data');b.setUint32(40,f.length*2,true);
+  f.forEach((v,i)=>b.setInt16(44+i*2,Math.max(-1,Math.min(1,v))*32767,true)); return new Blob([b],{type:'audio/wav'});
+}
+async function start(){
+  if(!navigator.mediaDevices?.getUserMedia||!window.MediaRecorder){say('این صفحه باید با https باز شود، در Chrome یا Safari');return}
+  busy=true; $('rec').disabled=true; $('play').pause();
+  try{
+    ctx=ctx||new (window.AudioContext||webkitAudioContext)(); await ctx.resume();
+    if(!stream||!stream.active) stream=await navigator.mediaDevices.getUserMedia({audio:{channelCount:1,echoCancellation:false,noiseSuppression:false,autoGainControl:true}});
+    const an=ctx.createAnalyser(),src=ctx.createMediaStreamSource(stream),d=new Float32Array(an.fftSize); src.connect(an);
+    const tick=()=>{an.getFloatTimeDomainData(d);$('lev').style.width=Math.min(100,300*Math.max(...d.map(Math.abs)))+'%';raf=requestAnimationFrame(tick)};
+    const parts=[]; media=new MediaRecorder(stream);
+    media.ondataavailable=e=>e.data.size&&parts.push(e.data);
+    media.onstop=async()=>{clearTimeout(cap);cancelAnimationFrame(raf);src.disconnect();$('lev').style.width=0;$('rec').classList.remove('on');$('rec').disabled=true;
+      try{await save(new Blob(parts,{type:media.mimeType}))}catch(e){console.error(e);show();say('ثبت نشد، دوباره کوشش کنید')}
+      busy=false;$('rec').disabled=false};
+    media.start(); tick(); cap=setTimeout(()=>media.state==='recording'&&media.stop(),28000);
+    $('rec').classList.add('on'); $('rec').textContent='بس'; say('بخوانید…');
+  }catch(e){busy=false;say(e.name==='NotAllowedError'?'اجازه میکروفون ره بدید':'میکروفون پیدا نشد')}
+  $('rec').disabled=false;
+}
+async function save(blob){
+  const a=await ctx.decodeAudioData(await blob.arrayBuffer());
+  const off=new OfflineAudioContext(1,Math.ceil(a.duration*16000),16000),s=off.createBufferSource(); s.buffer=a;s.connect(off.destination);s.start();
+  const f=(await off.startRendering()).getChannelData(0); let peak=0,clip=0; for(const v of f){const x=Math.abs(v);if(x>peak)peak=x;if(x>.985)clip++}
+  if(a.duration<.7){show();say('خیلی کوتاه بود، دوباره ثبت کنید');return}
+  if(peak<.03){show();say('صدا خیلی پست بود، نزدیک‌تر شوید و دوباره ثبت کنید');return}
+  const old=done.get(cur()[0]);
+  const r={key:key(),id:cur()[0],prompt:cur()[1],said:old?old.said:cur()[1],seconds:+a.duration.toFixed(2),peak:+peak.toFixed(3),clipped:clip>20,at:new Date().toISOString(),wav:wav(f,16000)};
+  await tx('readwrite',s=>s.put(r)); done.set(r.id,r); show();
+  say(r.clipped?'صدا بسیار بلند بود؛ کمی دورتر دوباره ثبت کنید':'ثبت شد ✓');
+}
+// Minimal ZIP writer (no compression).
+const T=Array.from({length:256},(_,n)=>{for(let k=0;k<8;k++)n=n&1?0xedb88320^(n>>>1):n>>>1;return n>>>0});
+const crc=u=>{let c=~0;for(const b of u)c=T[(c^b)&255]^(c>>>8);return ~c>>>0};
+async function pack(files){
+  const out=[],dir=[];let pos=0;
+  for(const [name,blob] of files){
+    const n=new TextEncoder().encode(name),u=new Uint8Array(await blob.arrayBuffer()),c=crc(u);
+    const head=(sig,len)=>{const v=new DataView(new ArrayBuffer(len));v.setUint32(0,sig,true);return v};
+    const l=head(0x04034b50,30);[[4,20],[6,2048],[10,0],[12,33]].forEach(([o,x])=>l.setUint16(o,x,true));l.setUint32(14,c,true);l.setUint32(18,u.length,true);l.setUint32(22,u.length,true);l.setUint16(26,n.length,true);
+    const d=head(0x02014b50,46);[[4,20],[6,20],[8,2048],[14,33]].forEach(([o,x])=>d.setUint16(o,x,true));d.setUint32(16,c,true);d.setUint32(20,u.length,true);d.setUint32(24,u.length,true);d.setUint16(28,n.length,true);d.setUint32(42,pos,true);
+    out.push(l,n,blob);dir.push(d,n);pos+=30+n.length+u.length;
+  }
+  const size=dir.reduce((a,x)=>a+x.byteLength,0),e=new DataView(new ArrayBuffer(22));e.setUint32(0,0x06054b50,true);e.setUint16(8,files.length,true);e.setUint16(10,files.length,true);e.setUint32(12,size,true);e.setUint32(16,pos,true);
+  return new Blob([...out,...dir,e],{type:'application/zip'});
+}
+$('zip').onclick=async()=>{
+  if(busy)return; $('zip').disabled=true; say('آماده می‌شود…');
+  try{
+    const rows=await mine(),one=s=>String(s).replace(/\s+/g,' ').trim();
+    const tsv=['path\tsentence\tprompt\tspeaker\tregion\tage\tgender\tseconds\tclipped\trecorded_at',...rows.map(r=>[r.key+'.wav',one(r.said),r.prompt,me.speaker,me.region,me.age,me.gender,r.seconds,r.clipped,r.at].join('\t'))].join('\n')+'\n';
+    const b=await pack([...rows.map(r=>[r.key+'.wav',r.wav]),[me.speaker+'.tsv',new Blob([tsv])],['consent_'+me.speaker+'.json',new Blob([JSON.stringify(me,null,1)])]]);
+    const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='hazaragi_'+me.speaker+'.zip';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),60000);
+    say('فایل آماده شد؛ حالی روان کنید');
+  }catch(e){console.error(e);say('فایل ساخته نشد')} $('zip').disabled=false;
+};
+$('rec').onclick=()=>media?.state==='recording'?media.stop():busy||start();
+$('prev').onclick=()=>move(-1); $('next').onclick=$('skip').onclick=()=>move(1);
+$('said').onchange=async()=>{const r=done.get(cur()[0]),v=$('said').value.trim();if(r&&v){r.said=v;await tx('readwrite',s=>s.put(r));say('نوشته ثبت شد ✓')}else if(!r)say('اول صدا ره ثبت کنید، بعد نوشته ره تغییر بدید')};
+$('other').onclick=()=>{if(busy)return;keep.set(null);me=null;$('spk').value='';$('yes').checked=false;$('work').hidden=true;$('setup').hidden=false};
+let sure=0; $('wipe').onclick=async()=>{if(busy)return;if(Date.now()-sure>5000){sure=Date.now();$('wipe').textContent='مطمئن استید؟ دوباره بزنید';setTimeout(()=>$('wipe').textContent='ثبت‌های مره پاک کو',5000);return}
+  await tx('readwrite',s=>s.delete(IDBKeyRange.bound(me.speaker+'_',me.speaker+'_\uffff')));done.clear();sure=0;at=0;show();say('پاک شد')};
+$('go').onclick=()=>{
+  const v={speaker:$('spk').value.trim().toUpperCase(),region:$('reg').value,age:$('age').value,gender:$('gen').value};
+  if(!/^[A-Z0-9-]{2,12}$/.test(v.speaker)){$('err').textContent='کد گوینده ره بنویسید، مثل A01';return}
+  if(!v.region||!v.age||!v.gender){$('err').textContent='همه جای‌ها ره پر کنید';return}
+  if(!$('yes').checked){$('err').textContent='بدون اجازه شما ثبت نمی‌شود';return}
+  $('err').textContent=''; me={...v,consent:true,consent_text:$('yes').nextElementSibling.textContent.trim().replace(/\s+/g,' '),consent_at:new Date().toISOString()};
+  keep.set(me); begin().catch(e=>{console.error(e);$('setup').hidden=false;$('err').textContent='این مرورگر ثبت ره نگاه نمی‌تواند؛ حالت خصوصی (Private) ره بسته کنید'});
+};
+const code=new URLSearchParams(location.search).get('s'); if(code)$('spk').value=code.toUpperCase();
+me=keep.get(); if(me&&(!code||me.speaker===code.toUpperCase()))begin().catch(console.error);else me=null;
+}
+</script></body></html>
